@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>果蝇唾液腺解剖实验室｜黑腹果蝇三龄幼虫互动教学</title>
+  <meta name="description" content="面向遗传学课堂的动态互动实验室：在肉眼与体视显微镜下辨认黑腹果蝇三龄幼虫的头尾，模拟双针解剖，观察头尾颠倒与误判脂肪体两类常见错误的典型结果。">
+  <meta name="theme-color" content="#123b34">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23123b34'/%3E%3Cpath d='M16 35c7-15 26-19 34-6-9 0-15 4-22 13-8 7-16 3-12-7Z' fill='%23f6ecd5'/%3E%3Ccircle cx='42' cy='25' r='5' fill='%23eb7651'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ============================== 顶栏 ============================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="果蝇唾液腺解剖实验室，回到页面顶部">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="14" fill="#173f36"/>
+          <path d="M10 24c5-10 18-13 24-5-7 0-11 3-16 9-6 5-11 2-8-4Z" fill="#f7edd5"/>
+          <path d="M23 20c4-3 8-4 12-2-5 1-8 3-11 6" fill="none" stroke="#e9b65b" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="28.5" cy="15.5" r="3.2" fill="#ec6d49"/>
+        </svg>
+        <span class="brand-text">
+          <strong>果蝇唾液腺实验室</strong>
+          <small>解剖取材 · 互动教学</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主要章节">
+        <a href="#station-1">观察台</a>
+        <a href="#station-2">解剖台</a>
+        <a href="#station-3">辨认腺体</a>
+        <a href="#report">实验小结</a>
+      </nav>
+      <div class="header-progress" aria-label="探究进度">
+        <span class="sync-state" id="syncState" data-state="connecting" title="学习记录正在连接课堂服务器"><i aria-hidden="true"></i><span class="sync-state-text">连接中</span></span>
+        <div class="progress-copy"><span>探究进度</span><strong><span id="headerDone">0</span><small>/3</small></strong></div>
+        <div class="progress-dots" aria-hidden="true">
+          <span data-progress-dot="1"></span><span data-progress-dot="2"></span><span data-progress-dot="3"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== 首屏 ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-line" aria-hidden="true"></span>遗传学互动实验课<span class="kicker-sep">/</span>果蝇专题</p>
+          <h1 id="hero-title">先辨头尾，<br>再取<span class="hl-wrap"><span class="hl">唾液腺</span><svg class="hl-stroke" viewBox="0 0 330 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C65 4 139 3 197 8c42 3 82 3 128-2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>。</h1>
+          <p class="hero-lead">本实验室以黑腹果蝇三龄幼虫为对象，训练从整体轮廓到镜下结构证据的头尾辨认，并通过模拟双针解剖，观察<strong>正确取材与两类常见错误的不同结果。</strong></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#station-1">
+              开始探究
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="text-link" href="#station-2">直接进入解剖台<span aria-hidden="true">↓</span></a>
+          </div>
+          <dl class="hero-meta">
+            <div><dt>3</dt><dd>个互动站点</dd></div>
+            <div><dt>约 12</dt><dd>分钟探究</dd></div>
+            <div><dt>0</dt><dd>风险试错</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-art" aria-label="黑腹果蝇三龄幼虫教学示意">
+          <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+          <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+          <div class="hero-ghost" aria-hidden="true">L3</div>
+          <div class="hero-field">
+            <div class="hero-field-grain" aria-hidden="true"></div>
+            <div class="hero-larva" id="heroLarva"></div>
+            <span class="bubble bubble-a" aria-hidden="true"></span>
+            <span class="bubble bubble-b" aria-hidden="true"></span>
+            <span class="bubble bubble-c" aria-hidden="true"></span>
+          </div>
+          <div class="float-card species-card" aria-hidden="true">
+            <span class="specimen-dot"></span>
+            <div><small>SPECIMEN · L3</small><strong>黑腹果蝇三龄幼虫</strong></div>
+          </div>
+          <div class="float-card note-card" aria-hidden="true">
+            <span class="note-mark">i</span>
+            <p><strong>学习要点</strong><br>唾液腺位于虫体前部，取材时需与乳白色脂肪体区分。</p>
+          </div>
+          <div class="orbit-label" aria-hidden="true"><i>Drosophila melanogaster</i><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 路线图 ============================== -->
+    <section class="route" aria-labelledby="route-title">
+      <div class="container">
+        <div class="route-head">
+          <div>
+            <p class="eyebrow eyebrow--ink"><span class="eyebrow-index">ROUTE</span>本次探究</p>
+            <h2 id="route-title">一次完整的解剖取材预演</h2>
+          </div>
+          <p class="route-intro">依次完成观察、模拟解剖与组织辨认。<br>可在安全环境中反复试错，并根据反馈修正判断。</p>
+        </div>
+        <div class="route-grid">
+          <a class="route-card" href="#station-1" data-route="1">
+            <div class="route-top"><span class="route-no">01</span><span class="route-status"><span class="status-dot"></span><span class="status-text">待探索</span></span></div>
+            <div class="route-icon route-icon--eye" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M3 24S11 11 24 11s21 13 21 13-8 13-21 13S3 24 3 24Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="24" cy="24" r="7.2" fill="currentColor"/><circle cx="26.5" cy="21.5" r="2.2" fill="#f4eddd"/></svg>
+            </div>
+            <h3>观察台<span>先分清头尾</span></h3>
+            <p>先用整体轮廓初步定向，再切换体视镜寻找口钩与后气门；虫体改变方向后，仍依据结构证据判断。</p>
+            <span class="route-go">辨认头尾 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="route-card" href="#station-2" data-route="2">
+            <div class="route-top"><span class="route-no">02</span><span class="route-status"><span class="status-dot"></span><span class="status-text">待探索</span></span></div>
+            <div class="route-icon route-icon--needle" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M8 40 34 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="m13 33 9 9-5.5 5.5-9-9Z" fill="currentColor"/><path d="m32 16 9-9 5 5-9 9Z" fill="currentColor"/><circle cx="39" cy="9" r="3.5" fill="#e46846"/><path d="M6 24c6-2 11-5 15-10M25 41c2-5 4-9 8-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".38"/></svg>
+            </div>
+            <h3>解剖台<span>模拟双针固定与牵拉</span></h3>
+            <p>将 A 针固定在头端近口钩处，再以 B 针固定体后段并平稳拉开，比较正确操作与头尾颠倒的不同结果。</p>
+            <span class="route-go">模拟解剖 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="route-card" href="#station-3" data-route="3">
+            <div class="route-top"><span class="route-no">03</span><span class="route-status"><span class="status-dot"></span><span class="status-text">待探索</span></span></div>
+            <div class="route-icon route-icon--gland" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M37 23c-5-11-19-13-28-7-4 3-1 8 4 8 8-1 15 3 24-1Z" fill="currentColor" opacity=".9"/><path d="M37 25c-5 11-19 13-28 7-4-3-1-8 4-8 8 1 15-3 24 1Z" fill="currentColor" opacity=".62"/><path d="M36 24c4-1 6-3 8-6M36 24c4 1 6 3 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>辨认腺体<span>区分唾液腺与脂肪体</span></h3>
+            <p>依据透明度、外形和成对关系，在混合组织中识别成对的唾液腺，并了解误取脂肪体的后果。</p>
+            <span class="route-go">挑战辨认 <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 站点 01 ============================== -->
+    <section class="station station--observe" id="station-1" aria-labelledby="observe-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="eyebrow eyebrow--ink"><span class="eyebrow-index">STATION 01</span>观察台</p>
+            <h2 id="observe-title">先认准：哪一端是头，<br>哪一端是尾？</h2>
+          </div>
+          <div class="section-lead">
+            <p>黑腹果蝇的三龄幼虫通常约 <strong>4–5 mm</strong> 长。肉眼可依据整体轮廓初步判断方向；在体视显微镜（解剖镜）下，头端的深色口钩与尾端的一对后气门是更可靠的定位标志。</p>
+            <p class="lead-aside"><span class="mini-spark" aria-hidden="true"></span>判断依据是结构标志，而不是虫体在视野中的左右位置。</p>
+          </div>
+        </header>
+
+        <div class="observe-grid">
+          <div class="viewer-card reveal">
+            <div class="viewer-top">
+              <div class="viewer-label"><span class="live-dot" aria-hidden="true"></span><span>活体观察</span><span class="viewer-slash">/</span><span>L3 幼虫</span></div>
+              <div class="mode-switch" role="group" aria-label="切换观察方式">
+                <button type="button" class="mode-btn is-active" id="modeMacro" data-mode="macro" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.3" fill="currentColor"/></svg>
+                  肉眼观察
+                </button>
+                <button type="button" class="mode-btn" id="modeStereo" data-mode="stereo" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>
+                  体视显微镜
+                </button>
+              </div>
+            </div>
+
+            <div class="viewer-screen" id="observeScreen" data-mode="macro">
+              <div class="view-layer view-macro" id="macroLayer" aria-hidden="false">
+                <div class="art-fill" id="macroArt"></div>
+                <span class="screen-tag screen-tag--light">肉眼所见 · 示意</span>
+                <div class="hotspot-layer" id="macroHotspots"></div>
+                <div class="macro-scale" aria-hidden="true"><span></span><small>约 4–5 mm</small></div>
+              </div>
+              <div class="view-layer view-stereo" id="stereoLayer" aria-hidden="true" inert>
+                <div class="art-fill" id="stereoArt"></div>
+                <span class="screen-tag screen-tag--dark">体视视野 · 低倍示意</span>
+                <div class="hotspot-layer" id="stereoHotspots"></div>
+                <span class="scope-footnote">点击视野中的亮点，读出镜下线索</span>
+              </div>
+            </div>
+
+            <div class="viewer-foot">
+              <span>示意图形经过概括，颜色、对比度与清晰度会随照明、品系和发育状态改变。</span>
+              <span class="sim-badge">教学示意 · 非真实显微照片</span>
+            </div>
+          </div>
+
+          <aside class="notes-panel reveal" aria-label="观察手记与检查清单">
+            <div class="notes-head"><span class="mono-label">FIELD NOTES</span><h3>观察手记</h3></div>
+            <div class="note-display" id="noteDisplay" aria-live="polite"></div>
+
+            <div class="checklist">
+              <div class="checklist-head"><h4>观察清单</h4><span id="observeCount">0 / 4</span></div>
+              <ul id="observeChecklist">
+                <li data-task="macroHead"><span class="check-box" aria-hidden="true"></span><span>肉眼：在较尖细的一端找到头端线索</span></li>
+                <li data-task="mouth"><span class="check-box" aria-hidden="true"></span><span>体视镜：找到头端的深色口钩</span></li>
+                <li data-task="spiracle"><span class="check-box" aria-hidden="true"></span><span>体视镜：找到尾端的一对后气门</span></li>
+                <li data-task="flip"><span class="check-box" aria-hidden="true"></span><span>翻转挑战：换个方向仍能认出头端</span></li>
+              </ul>
+              <a class="next-link" id="observeNext" href="#station-2" hidden>头尾认准了，去解剖台 <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="flip-card" id="flipCard">
+              <div class="flip-head">
+                <div>
+                  <span class="mono-label">FLIP TEST</span>
+                  <h4>翻个身，你还认得吗？</h4>
+                </div>
+                <button type="button" class="icon-btn" id="flipRefresh" aria-label="随机翻转虫体，再练一次" title="随机翻转虫体">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 0 0-13.4-2L4 8m0-5v5h5M5 16a8 8 0 0 0 13.4 2L20 16m0 5v-5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <p class="flip-prompt" id="flipPrompt">虫体已随机翻转方向。点选真正的头端。</p>
+              <div class="flip-viewport" id="flipViewport"></div>
+              <div class="flip-actions">
+                <button type="button" class="choice-btn" data-flip-side="left">左端是头</button>
+                <button type="button" class="choice-btn" data-flip-side="right">右端是头</button>
+              </div>
+              <p class="flip-feedback" id="flipFeedback" aria-live="polite"></p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 肉眼与镜下对照 -->
+        <div class="compare-block reveal">
+          <div class="compare-title">
+            <span class="mono-label">SEEING THE DIFFERENCE</span>
+            <h3>肉眼与体视镜下：各自能获得什么信息？</h3>
+            <p>肉眼用于整体初步定向，体视镜用于核对局部结构证据，两者互补。</p>
+          </div>
+          <div class="compare-grid">
+            <article class="compare-card compare-card--naked">
+              <div class="compare-card-head">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9S2 16 2 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="4.6" fill="currentColor"/><circle cx="17.8" cy="14.2" r="1.4" fill="#f4eddd"/></svg>
+                </span>
+                <div><small>NAKED EYE</small><h4>肉眼观察</h4></div>
+                <span class="compare-tag">先定方向</span>
+              </div>
+              <dl class="compare-rows">
+                <div><dt>整体</dt><dd>乳白至半透明的虫体，先看长条形轮廓和两端粗细。</dd></div>
+                <div><dt>头端</dt><dd>较尖细，向尾端逐渐增粗；照明合适时，有时能隐约看见深色点状结构。</dd></div>
+                <div><dt>尾端</dt><dd>较钝圆、较宽。后气门在肉眼下不一定清楚，不能仅凭一个深色点作出判断。</dd></div>
+                <div><dt>用途</dt><dd>初步定向，建立前端较尖细、后端较钝圆的整体印象。</dd></div>
+              </dl>
+            </article>
+            <article class="compare-card compare-card--scope">
+              <div class="compare-card-head">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 9v3M16 20v3M9 16h3M20 16h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/></svg>
+                </span>
+                <div><small>STEREO MICROSCOPE</small><h4>体视显微镜下</h4></div>
+                <span class="compare-tag">再找证据</span>
+              </div>
+              <dl class="compare-rows">
+                <div><dt>整体</dt><dd>体节、半透明体壁和内部明暗层次更清楚；活体还能看到口器伸缩。</dd></div>
+                <div><dt>头端</dt><dd>深色、硬化的<strong>口钩</strong>位于头端；这是可靠的定向标志。</dd></div>
+                <div><dt>尾端</dt><dd>尾端可见一对<strong>后气门</strong>，三龄幼虫常带较深的橙褐色，需要调焦辨认。</dd></div>
+                <div><dt>用途</dt><dd>用头端的口钩与尾端的后气门相互核对，再确定下针位置。</dd></div>
+              </dl>
+            </article>
+          </div>
+          <p class="fine-note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6.2v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>观察边界：不同发育阶段、品系、照明和背景会让外观有差异。这里展示的是三龄幼虫的典型示意，真实判断要结合镜下动态观察。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 站点 02 ============================== -->
+    <section class="station station--dissect" id="station-2" aria-labelledby="dissect-title">
+      <div class="container">
+        <header class="section-head section-head--dark reveal">
+          <div>
+            <p class="eyebrow eyebrow--coral"><span class="eyebrow-index">STATION 02</span>解剖台</p>
+            <h2 id="dissect-title">模拟双针解剖：<br>头尾颠倒会怎样？</h2>
+          </div>
+          <div class="section-lead">
+            <p>幼虫置于生理盐水滴中。请把 <strong>A 针压稳在头端近口钩处</strong>，再用 <strong>B 针固定体后约 1/3 处</strong>，平稳拉开。操作错误时可观察结果，并根据反馈修正。</p>
+            <p class="lead-aside lead-aside--dark"><span class="mini-spark mini-spark--gold" aria-hidden="true"></span>提示：请运用观察台所学的结构线索，判断虫体的头端位置。</p>
+          </div>
+        </header>
+
+        <div class="dissect-grid">
+          <div class="dissect-stage reveal" id="dissectStage" data-phase="idle" data-choice="">
+            <div class="stage-topbar">
+              <div class="viewer-label"><span class="live-dot live-dot--gold" aria-hidden="true"></span><span>硅胶解剖皿</span><span class="viewer-slash">/</span><span>生理盐水滴</span></div>
+              <span class="stage-chip">模拟操作</span>
+            </div>
+            <div class="dish-wrap">
+              <div class="art-fill" id="dissectArt"></div>
+              <button type="button" class="pin-target pin-target--left" data-end="left" aria-label="选择左端作为 A 针落点"><span class="target-ring" aria-hidden="true"><i></i></span><span class="target-label">左端</span></button>
+              <button type="button" class="pin-target pin-target--right" data-end="right" aria-label="选择右端作为 A 针落点"><span class="target-ring" aria-hidden="true"><i></i></span><span class="target-label">右端</span></button>
+              <div class="stage-stamp" id="dissectStamp" aria-hidden="true"></div>
+              <div class="stage-legend" aria-hidden="true"><span><i class="legend-pin legend-pin--a">A</i>橙红柄</span><span><i class="legend-pin legend-pin--b">B</i>琥珀柄</span></div>
+            </div>
+            <p class="sr-only" id="dissectA11y" aria-live="polite">模拟解剖皿视野：一只头朝右的三龄幼虫，含有深色口钩的头端在右，尾端在左。请选择 A 针的落点。</p>
+          </div>
+
+          <aside class="dissect-panel reveal" aria-label="解剖操作与结果反馈">
+            <div class="panel-head"><span class="panel-kicker">操作指引</span><span class="step-chip" id="dissectStepChip">STEP 1 / 2</span></div>
+            <div class="dissect-feedback" id="dissectFeedback" aria-live="polite"></div>
+          </aside>
+        </div>
+
+        <div class="dissect-foot reveal">
+          <div class="protocol-strip">
+            <div class="protocol-item"><span class="protocol-icon">A</span><div><small>固定 · 头端</small><strong>压稳口钩附近</strong></div></div>
+            <span class="protocol-arrow" aria-hidden="true">→</span>
+            <div class="protocol-item"><span class="protocol-icon protocol-icon--b">B</span><div><small>固定 · 体后段</small><strong>约体后 1/3 处</strong></div></div>
+            <span class="protocol-arrow" aria-hidden="true">→</span>
+            <div class="protocol-item"><span class="protocol-icon protocol-icon--cream"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><small>动作</small><strong>平稳、快速拉开</strong></div></div>
+            <span class="protocol-arrow" aria-hidden="true">→</span>
+            <div class="protocol-item"><span class="protocol-icon protocol-icon--mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7c8 0 12 5 14 10-7 1-13-2-14-10Z" fill="currentColor"/></svg></span><div><small>目标</small><strong>完整成对的唾液腺</strong></div></div>
+          </div>
+          <p class="protocol-note">本台以遗传学实验常用的<strong>双针拉开法</strong>为蓝本做概念模拟。不同教材、实验室的操作细节可能略有差异，请以任课教师的示范为准。模拟中的牵拉结果用于说明常见误区，真实操作结果会受手法、组织状态等因素影响。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 站点 03 ============================== -->
+    <section class="station station--tissues" id="station-3" aria-labelledby="tissue-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="eyebrow eyebrow--ink"><span class="eyebrow-index">STATION 03</span>辨认腺体</p>
+            <h2 id="tissue-title">器官团释出后，<br>如何识别成对唾液腺？</h2>
+          </div>
+          <div class="section-lead">
+            <p>器官团释出后，唾液腺（又称唾腺）常与乳白色的脂肪体黏附在一起。不能仅凭颜色判断，应综合<strong>透明度、外形和排列关系</strong>进行辨认。</p>
+            <p class="lead-aside"><span class="mini-spark" aria-hidden="true"></span>目标：找出左右成对的唾液腺，并理解脂肪组织为何需要仔细剥离。</p>
+          </div>
+        </header>
+
+        <div class="tissue-grid">
+          <div class="tissue-viewer reveal" id="tissueViewer" data-status="active">
+            <div class="viewer-top tissue-topbar">
+              <div class="viewer-label"><span class="live-dot live-dot--mint" aria-hidden="true"></span><span>体视视野</span><span class="viewer-slash">/</span><span>分离后的器官团</span></div>
+              <div class="pick-counter"><span>已找到唾液腺</span><strong><span id="glandFound">0</span><small>/2</small></strong></div>
+            </div>
+            <div class="tissue-screen">
+              <div class="art-fill" id="tissueArt"></div>
+              <div class="turbidity" id="turbidity" aria-hidden="true"></div>
+              <span class="screen-tag screen-tag--dark">浸于生理盐水 · 示意</span>
+              <div class="tissue-stamp" id="tissueStamp" aria-hidden="true"></div>
+              <div class="tissue-instruction" id="tissueInstruction"><span class="cursor-icon" aria-hidden="true"></span>点选你认为属于唾液腺的组织</div>
+            </div>
+            <div class="viewer-foot viewer-foot--dark">
+              <span>图形以透明度、轮廓和纹理强化差异；真实标本的色泽会随照明与发育状态变化。</span>
+              <span class="sim-badge">示意图 / 非真实显微照片</span>
+            </div>
+          </div>
+
+          <aside class="tissue-panel reveal" aria-label="辨认要领与反馈">
+            <div class="criteria" id="criteriaCard">
+              <div class="panel-head"><span class="panel-kicker">辨认要领</span><span class="criteria-badge">三项特征</span></div>
+              <h3>识别唾液腺，重点观察三项特征</h3>
+              <ul class="criteria-list">
+                <li>
+                  <span class="criteria-icon criteria-icon--glass" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 8c11-5 19 3 20 9-8 2-15 5-20-2Z" fill="currentColor" opacity=".7"/><path d="M8 10c7-4 12 0 15 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg></span>
+                  <div><strong>看透明度</strong><p><b>唾液腺</b>：半透明，常呈乳白色至近无色，具有一定透光性。<span class="criteria-vs">对照</span>脂肪体：乳白色、不透明，透光性较差。</p></div>
+                </li>
+                <li>
+                  <span class="criteria-icon criteria-icon--shape" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 19c2-8 12-12 22-10-4 6-11 9-22 10Z" fill="currentColor" opacity=".72"/><path d="M8 16c5-4 11-5 15-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".65"/></svg></span>
+                  <div><strong>看外形</strong><p><b>唾液腺</b>：成对的长囊状腺体，边界较平滑，内部隐约可见较大的腺细胞轮廓。<span class="criteria-vs">对照</span>脂肪体：形态不规则，多呈絮状、片块状或条带状。</p></div>
+                </li>
+                <li>
+                  <span class="criteria-icon criteria-icon--pair" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M27 16C20 7 8 6 4 13c6 0 12 4 23 3ZM27 16C20 25 8 26 4 19c6 0 12-4 23-3Z" fill="currentColor" opacity=".66"/></svg></span>
+                  <div><strong>看排列与附着</strong><p><b>唾液腺</b>：左右各一条，各有导管通向口器方向。<span class="criteria-vs">对照</span>脂肪体：常成团附着于腺体表面，须轻柔剥离。</p></div>
+                </li>
+              </ul>
+            </div>
+            <div class="tissue-feedback" id="tissueFeedback" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 实验小结 ============================== -->
+    <section class="report" id="report" aria-labelledby="report-title">
+      <div class="container">
+        <div class="report-card reveal">
+          <div class="report-head">
+            <div>
+              <p class="eyebrow eyebrow--coral"><span class="eyebrow-index">LAB DEBRIEF</span>实验小结</p>
+              <h2 id="report-title">完成模拟后，<br>请掌握这三个要点。</h2>
+            </div>
+            <div class="report-score">
+              <div class="score-ring" id="scoreRing">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="50"/><circle class="ring-value" id="ringValue" cx="60" cy="60" r="50"/></svg>
+                <div class="score-number"><strong id="reportDone">0</strong><span>/ 3</span></div>
+              </div>
+              <div class="score-copy">
+                <span class="score-label" id="reportBadge">探究进行中</span>
+                <p id="reportLead">完成三个互动站点后，你的实验记录会在这里点亮。</p>
+                <p class="score-errors" id="reportErrors" hidden></p>
+                <p class="score-sync" id="reportSync"><span class="sync-state-dot" aria-hidden="true"></span>正在连接课堂服务器…</p>
+              </div>
+            </div>
+          </div>
+          <ol class="takeaways">
+            <li data-summary="1">
+              <span class="take-no">01</span>
+              <div class="take-main"><h3>头尾判断依据结构标志，而非左右位置</h3><p>肉眼先依据前端较尖细、后端较钝圆初步定向；体视镜下再确认<strong>口钩位于头端、后气门位于尾端</strong>。虫体方向改变后，判断标准不变。</p></div>
+              <span class="take-state"><span class="status-dot"></span><span>待完成观察台</span></span>
+            </li>
+            <li data-summary="2">
+              <span class="take-no">02</span>
+              <div class="take-main"><h3>先固定头端，再平稳牵拉</h3><p>A 针压稳头端近口钩处，B 针固定体后约 1/3 处，再平稳拉开。若头尾颠倒，着力点将发生偏移：腺体可能受损或被碎屑遮蔽，<strong>难以获得完整成对的唾液腺</strong>，视野中可见乳白色组织碎屑与浑浊现象。</p></div>
+              <span class="take-state"><span class="status-dot"></span><span>待完成解剖台</span></span>
+            </li>
+            <li data-summary="3">
+              <span class="take-no">03</span>
+              <div class="take-main"><h3>识别成对、半透明的长囊状唾液腺</h3><p>唾液腺是<strong>成对、半透明、边界较平滑的长囊状腺体</strong>；脂肪体则是<strong>乳白色、不透明、松散易碎的絮状或条片状组织</strong>。误取脂肪体无法获得目标腺体，后续压片也看不到典型的多线染色体；残留脂肪还会遮挡腺体、增加背景，影响染色和观察。</p></div>
+              <span class="take-state"><span class="status-dot"></span><span>待完成辨认腺体</span></span>
+            </li>
+          </ol>
+          <div class="report-foot">
+            <p class="report-motto"><span class="motto-line" aria-hidden="true"></span>先辨认，再操作；先观察，再判断。</p>
+            <button type="button" class="btn btn-outline" id="resetAll">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 7a6.5 6.5 0 1 0 .4 5M16 3v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="resetAllLabel">重置本次探究</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== 页脚 ============================== -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#top" aria-label="果蝇唾液腺实验室，回到页面顶部">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#f4eddd"/><path d="M10 24c5-10 18-13 24-5-7 0-11 3-16 9-6 5-11 2-8-4Z" fill="#173f36"/><circle cx="28.5" cy="15.5" r="3.2" fill="#ec6d49"/></svg>
+          <span class="brand-text"><strong>果蝇唾液腺实验室</strong><small>解剖取材 · 互动教学</small></span>
+        </a>
+        <p>面向大学生物遗传学课堂的动态互动教学工具。通过肉眼与体视镜观察、模拟双针解剖和组织辨认，训练规范的操作思路与判断依据。</p>
+        <div class="footer-tags"><span>观察</span><span>解剖</span><span>辨认</span><span>反思</span><a class="footer-dashboard-link" href="/dashboard.html" target="_blank" rel="noopener">教师实时看板 ↗</a></div>
+      </div>
+      <div class="footer-science">
+        <h3>科学说明与使用边界</h3>
+        <p>本页是<strong>原创教学示意与概念模拟</strong>，不是真实显微照片，也不替代真实的体视显微镜观察与动手解剖训练。图中比例、配色、透明度与组织形态经过概括或夸张，以便突出辨认要点；实际观察会受品系、发育阶段、照明、染色和操作手法影响。解剖台的错误结果是用于说明常见风险的一种典型模拟，并非每次误操作都会出现完全相同的结果。</p>
+        <p>真实实验须在教师指导下进行，使用合适的解剖液/生理盐水保持标本湿润，轻柔操作、及时取材；请遵守所在实验室关于针具、解剖废弃物与生物材料处理的安全规范。</p>
+      </div>
+      <div class="footer-refs">
+        <h3>参考与延伸阅读</h3>
+        <ul>
+          <li><a href="https://biology.nwu.edu.cn/info/1486/7581.htm" target="_blank" rel="noopener noreferrer">西北大学生命科学学院 · 遗传学实验：果蝇唾腺染色体的制备与观察<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://flybase.org/reports/FBlc0001381.html" target="_blank" rel="noopener noreferrer">FlyBase · Assay: RNA-Seq_mE4262_L3_salivary_gland<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://bdsc.indiana.edu/pdf/Experiments_with_Drosophila_for_Biology_Courses.pdf" target="_blank" rel="noopener noreferrer">Bloomington Drosophila Stock Center · Experiments with Drosophila for Biology Courses<span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="footer-ref-note">参考用于核对解剖步骤与组织形态；网页中所有图形均由本站原创绘制。</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>果蝇唾液腺实验室 <i>·</i> 黑腹果蝇三龄幼虫解剖取材互动教学</span>
+      <span class="footer-edition">DYNAMIC CLASSROOM <i>•</i> 2026</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">本页面需要启用 JavaScript 才能运行互动观察与解剖模拟。</div></noscript>
+
+  <script src="assets/art.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
